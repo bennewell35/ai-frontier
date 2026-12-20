@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16051f">
+  <meta name="description" content="A pixel comedy about shipping code you’ve never read. Seven levels. One smoking laptop.">
+  <title>The AI Frontier</title>
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="art/bedroom.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="levels.js" defer></script>
+  <script src="game.js" defer></script>
+  <script src="ui.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1><span aria-hidden="true">&gt;_ </span>The AI Frontier<span aria-hidden="true">_</span></h1>
+      <button class="icon" id="audio" type="button" aria-label="Sound effects" aria-pressed="false" title="Turn sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M1 9h4V7h2V5h2V3h2v18H9v-2H7v-2H5v-2H1z"/>
+          <path class="waves" fill="none" stroke="currentColor" stroke-width="2" d="M14 7h1v2h1v6h-1v2h-1m3-14h2v2h1v2h1v3h1v4h-1v3h-1v2h-1v2h-2"/>
+          <path class="mute" fill="none" stroke="currentColor" stroke-width="2" d="m15 9 7 7m-7 0 7-7"/>
+        </svg>
+      </button>
+      <button class="icon" id="help" aria-label="How to play and restart" title="How to play and restart" aria-haspopup="dialog"><span aria-hidden="true">?</span></button>
+    </header>
+    <noscript>This game needs JavaScript. Enable it and reopen this file to play.</noscript>
+    <section id="scene" data-art="bedroom-1" aria-labelledby="title">
+      <div class="panel" aria-hidden="true">
+        <img src="art/bedroom.png" alt="" fetchpriority="high">
+        <img src="art/office.png" alt="" fetchpriority="low">
+        <img src="art/boss.png" alt="" fetchpriority="low">
+      </div>
+      <div class="caption">
+        <div id="level"></div>
+        <h2 id="title"></h2>
+        <div id="progress" aria-hidden="true"></div>
+      </div>
+    </section>
+    <dl id="stats" aria-label="Your stats">
+      <div><dt>Cash</dt><dd id="cash"></dd></div>
+      <div><dt>Shipped</dt><dd id="shipped"></dd></div>
+      <div><dt>Bugs</dt><dd id="bugs"></dd></div>
+    </dl>
+    <section id="play" aria-labelledby="mission">
+      <h3 tabindex="-1" id="mission" aria-describedby="story"></h3>
+      <p id="story"></p>
+      <div id="extra"></div>
+      <div id="actions"></div>
+      <p id="notice" role="status"></p>
+    </section>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <form method="dialog">
+      <h2 id="guideTitle">How to play</h2>
+      <p>Pick a move, then keep or rewrite your one-line prompt. Your agent follows the move you picked. Remember what you meant.</p>
+      <p>Ship as much as you can. Cash buys better options. Finish a level with 5 bugs and you’ll pay $20 or roll back up to two releases.</p>
+      <p>Pass the final review to win. Each release earns 100 points. Each match earns 200. Each remaining bug costs 50.</p>
+      <p>Prompts stay in this tab for one run. No live AI, no account, no real charges. Refreshing starts over.</p>
+      <p><a href="https://x.com/ben_ai_eng/status/2134468196048556542" target="_blank" rel="noopener noreferrer">Read the original game pitch on X ↗</a></p>
+      <label class="toggle"><input id="keys" type="checkbox" checked> Number keys 1–3 select moves</label>
+      <button class="pick active" value="resume" autofocus>Back to game</button>
+      <button class="pick" id="restart" type="button">Restart run</button>
+    </form>
+  </dialog>
+</body>
+</html>
